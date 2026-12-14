@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<linearGradient id="ant-arc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4fd0"/><stop offset="1" stop-color="#5b2ba6"/></linearGradient>
+<linearGradient id="ant-mast" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a34b4"/><stop offset="1" stop-color="#47208c"/></linearGradient>
+<radialGradient id="ant-ball" cx="0.38" cy="0.3" r="1"><stop offset="0" stop-color="#8a4fd0"/><stop offset="1" stop-color="#5b2ba6"/></radialGradient>
+</defs>
+<g fill="none" stroke="url(#ant-arc)" stroke-width="6.4"><path d="M 101.59,75.25 A 27,27 0 0 0 98.72,111.62"/>
+<path d="M 138.41,75.25 A 27,27 0 0 1 141.28,111.62"/>
+<path d="M 92.94,61.58 A 43,43 0 0 0 86.58,122.06"/>
+<path d="M 147.06,61.58 A 43,43 0 0 1 153.42,122.06"/>
+<path d="M 85.32,47.27 A 59,59 0 0 0 74.8,132.92"/>
+<path d="M 154.68,47.27 A 59,59 0 0 1 165.2,132.92"/>
+<path d="M 79.15,32.1 A 75,75 0 0 0 63.4,144.2"/>
+<path d="M 160.85,32.1 A 75,75 0 0 1 176.6,144.2"/>
+</g>
+<polygon points="90,187 120,187 120,156" fill="#4a2386"/>
+<polygon points="120,187 150,187 120,156" fill="#5a2b9c"/>
+<polygon points="90,187 150,187 143,180 97,180" fill="#38196b" opacity="0.7"/>
+<polygon points="118.4,104 121.6,104 127,160 113,160" fill="url(#ant-mast)"/>
+<path d="M 112,162 L 120,154 L 128,162" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+<rect x="119.15" y="103" width="1.7" height="52" fill="#ffffff"/>
+<circle cx="120" cy="95" r="12" fill="url(#ant-ball)"/>
+</svg>

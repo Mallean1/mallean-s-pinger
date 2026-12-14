@@ -1,0 +1,279 @@
+/* ============================================================
+Mallean's Pinger — v1.8.0: группы эндпоинтов + настройки отображения
+плавающей панели (что показывать в панели, а что — только в настройках).
+Тема «Авто» — живое «стекло» таверны: все значения тянутся из
+var(--SmartTheme*) переменных SillyTavern и перекрашиваются на лету.
+============================================================ */
+/* ---------- Кнопки «Пинг» / «+ Добавить» ----------
+   Фирменный вид — только для фиксированных тем. В «Авто» кнопки
+   получают нативный .menu_button-вид самой таверны. */
+#ep_settings:not(.ep-theme-auto) .ep-controls .menu_button,
+#ep_float_panel:not(.ep-theme-auto) .menu_button {
+color: #fff;
+border: 1px solid rgba(255, 255, 255, 0.16);
+border-radius: 10px;
+padding: 4px 14px;
+transition: filter 0.15s ease, transform 0.1s ease;
+}
+#ep_settings:not(.ep-theme-auto) .ep-controls .menu_button {
+background: linear-gradient(135deg, var(--ep-ui-mid, #4d1a80), var(--ep-ui-deep, #2e0055) 60%, var(--ep-ui-deep, #2e0055));
+box-shadow: 0 2px 12px var(--ep-ui-hover-strong, rgba(46, 0, 85, 0.55));
+}
+#ep_float_panel:not(.ep-theme-auto) .menu_button {
+background: var(--ep-panel-btn-bg, linear-gradient(135deg, #4d1a80, #2e0055 60%, #240147));
+box-shadow: 0 2px 12px var(--ep-panel-btn-shadow, rgba(46, 0, 85, 0.55));
+}
+#ep_settings:not(.ep-theme-auto) .ep-controls .menu_button:hover,
+#ep_float_panel:not(.ep-theme-auto) .menu_button:hover { filter: brightness(1.35); }
+#ep_settings:not(.ep-theme-auto) .ep-controls .menu_button:active,
+#ep_float_panel:not(.ep-theme-auto) .menu_button:active { transform: translateY(1px); }
+#ep_settings .ep-controls .menu_button:disabled,
+#ep_float_panel .menu_button:disabled { opacity: 0.55; filter: grayscale(0.3); }
+/* ---------- Панель в меню Extensions ---------- */
+#ep_settings:not(.ep-theme-auto) .inline-drawer-header b {
+background: linear-gradient(135deg, var(--ep-ui-soft, #d9c2f7), var(--ep-ui-accent, #a06ee0) 55%, var(--ep-ui-mid, #4d1a80));
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+color: var(--ep-ui-mid, #4d1a80);
+}
+/* В «Авто» заголовок — акцентным цветом цитат самой таверны */
+#ep_settings.ep-theme-auto .inline-drawer-header b { color: var(--SmartThemeQuoteColor, rgb(225, 138, 36)); }
+#ep_settings .inline-drawer-icon { color: var(--ep-ui-accent, #a06ee0); }
+#ep_settings .ep-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+#ep_settings .ep-timeout { display: flex; align-items: center; gap: 4px; font-size: 0.9em; opacity: 0.85; cursor: default; }
+#ep_settings #ep_timeout { width: 72px; padding: 2px 4px; margin: 0; accent-color: var(--ep-ui-deep, #2e0055); }
+#ep_settings .ep-float-toggle { display: flex; align-items: center; gap: 6px; font-size: 0.9em; opacity: 0.85; margin-left: auto; cursor: pointer; }
+#ep_settings .ep-float-toggle input { accent-color: var(--ep-ui-deep, #2e0055); }
+/* ---------- Таблицы ---------- */
+#ep_settings .ep-table,
+#ep_float_panel .ep-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#ep_settings .ep-table th { text-align: left; font-size: 0.85em; opacity: 0.7; padding: 2px 4px; }
+#ep_settings .ep-table td { padding: 2px 0; vertical-align: middle; border-bottom: 1px solid var(--ep-ui-border, rgba(46, 0, 85, 0.16)); }
+#ep_settings .ep-table td + td { padding-left: 6px; }
+#ep_settings .ep-input { width: 100%; box-sizing: border-box; padding: 2px 6px; font-size: 0.9em; }
+#ep_settings .ep-status { white-space: nowrap; font-size: 0.9em; }
+/* ---------- Группы (v1.8) ---------- */
+#ep_settings .ep-group-row td, #ep_float_panel .ep-group-row td {
+padding: 7px 4px 2px; font-size: 0.72em; font-weight: 700;
+letter-spacing: 0.6px; text-transform: uppercase; white-space: nowrap;
+}
+#ep_settings .ep-group-row td {
+color: var(--ep-ui-mid, #4d1a80);
+border-bottom: 1px solid var(--ep-ui-border, rgba(46, 0, 85, 0.2));
+}
+#ep_settings.ep-theme-auto .ep-group-row td { color: var(--SmartThemeQuoteColor, rgb(225, 138, 36)); }
+#ep_float_panel .ep-group-row td {
+color: var(--ep-panel-accent, #a06ee0);
+border-bottom: 1px solid var(--ep-panel-row-border, rgba(160, 110, 224, 0.2));
+}
+/* ---------- Колонка «Панель» и чекбокс видимости ---------- */
+#ep_settings .ep-td-float { text-align: center; }
+#ep_settings .ep-table th.ep-th-panel { font-size: 0.75em; }
+#ep_settings input.ep-infloat { accent-color: var(--ep-ui-deep, #2e0055); cursor: pointer; }
+/* ---------- URL под названием в плавающей панели ---------- */
+#ep_float_panel .ep-fname-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ep_float_panel .ep-furl {
+font-size: 0.72em; opacity: 0.55; overflow: hidden;
+text-overflow: ellipsis; white-space: nowrap; max-width: 100%;
+}
+/* ---------- Блок «Отображение плавающей панели» ---------- */
+#ep_settings .ep-display-block {
+margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--ep-ui-border, rgba(46, 0, 85, 0.25));
+display: flex; flex-wrap: wrap; gap: 4px 14px;
+}
+#ep_settings .ep-display-title { width: 100%; font-size: 0.85em; font-weight: 700; opacity: 0.8; margin-bottom: 2px; }
+#ep_settings .ep-display-label {
+display: inline-flex; align-items: center; gap: 5px;
+font-size: 0.82em; opacity: 0.85; cursor: pointer; user-select: none;
+}
+#ep_settings .ep-display-label input { accent-color: var(--ep-ui-deep, #2e0055); }
+#ep_settings .ep-display-note { width: 100%; font-size: 0.75em; opacity: 0.5; margin-top: 2px; }
+/* пустое сообщение в панели */
+#ep_float_panel .ep-empty { opacity: 0.55; font-size: 0.85em; }
+/* ---------- Сортировка ---------- */
+#ep_settings th[data-sort] { cursor: pointer; user-select: none; transition: background 0.15s ease, opacity 0.15s ease; }
+#ep_settings th[data-sort]:hover { background: var(--ep-ui-hover, rgba(46, 0, 85, 0.08)); opacity: 1; }
+.ep-sort-indicator { font-size: 0.7em; opacity: 0.75; margin-left: 4px; display: inline-block; min-width: 0.7em; }
+/* ---------- Кнопка одиночного пинга ---------- */
+#ep_settings .ep-ping-one,
+#ep_float_panel .ep-ping-one {
+width: 26px; min-width: 26px; height: 26px; padding: 0; margin: 0 auto;
+display: flex; align-items: center; justify-content: center; cursor: pointer;
+border: none; border-radius: 50%; background: transparent; color: #a06ee0;
+box-sizing: border-box; transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+#ep_settings .ep-ping-one { color: var(--ep-ui-mid, #4d1a80); }
+#ep_float_panel .ep-ping-one { color: var(--ep-panel-accent, #a06ee0); }
+#ep_settings .ep-ping-one:hover { background: var(--ep-ui-hover-strong, rgba(46, 0, 85, 0.45)); transform: scale(1.12); }
+#ep_settings:not(.ep-theme-auto) .ep-ping-one:hover { color: #fff; }
+#ep_settings.ep-theme-auto .ep-ping-one:hover { color: var(--SmartThemeBodyColor, #222); }
+#ep_float_panel .ep-ping-one:hover { background: var(--ep-panel-hover-bg, rgba(46, 0, 85, 0.45)); color: var(--ep-panel-text, #fff); transform: scale(1.12); }
+#ep_settings .ep-td-ping,
+#ep_float_panel .ep-td-ping { width: 30px; padding-right: 0; }
+.ep-ping-one.ep-ping-busy { pointer-events: none; opacity: 0.85; animation: ep-rotate 1s linear infinite; }
+/* ---------- Кнопка копирования URL (плавающая панель) ---------- */
+#ep_float_panel .ep-td-copy { width: 30px; padding-right: 0; }
+#ep_float_panel .ep-copy {
+width: 26px; min-width: 26px; height: 26px; padding: 0; margin: 0 auto;
+display: flex; align-items: center; justify-content: center; cursor: pointer;
+border: none; border-radius: 50%; background: transparent;
+color: var(--ep-panel-accent, #a06ee0);
+box-sizing: border-box; transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+#ep_float_panel .ep-copy:hover {
+background: var(--ep-panel-hover-bg, rgba(46, 0, 85, 0.45));
+color: var(--ep-panel-text, #fff); transform: scale(1.12);
+}
+#ep_float_panel .ep-copy svg { pointer-events: none; }
+#ep_float_panel .ep-copy.ep-copied { background: #2e9e4f; color: #fff; transform: scale(1.05); }
+#ep_float_panel .ep-fname { width: 48%; }
+/* ---------- Удаление строки ---------- */
+#ep_settings .ep-del {
+width: 26px; min-width: 26px; height: 26px; padding: 0; margin: 0 auto;
+display: flex; align-items: center; justify-content: center; font-size: 12px;
+cursor: pointer; box-sizing: border-box; border-radius: 8px;
+transition: background 0.15s ease, color 0.15s ease;
+}
+#ep_settings .ep-del:hover { background: var(--ep-ui-hover-strong, rgba(46, 0, 85, 0.3)); }
+#ep_settings:not(.ep-theme-auto) .ep-del:hover { color: #fff; }
+#ep_settings.ep-theme-auto .ep-del:hover { color: var(--SmartThemeBodyColor, #222); }
+#ep_settings .ep-summary { margin-top: 8px; font-size: 0.9em; color: var(--ep-ui-deep, #2e0055); opacity: 0.9; word-break: break-word; }
+#ep_settings .ep-hint { margin-top: 12px; font-size: 0.8em; opacity: 0.55; }
+/* ---------- Цвета статусов ----------
+   Подмешиваем цвет текста текущей темы таверны: на тёмных темах
+   статусы светлее, на светлых — темнее. Всегда читаемо, всегда «в теме». */
+.ep-fast { font-weight: 600; color: color-mix(in srgb, #35c261 62%, var(--SmartThemeBodyColor, #444)); }
+.ep-mid { font-weight: 600; color: color-mix(in srgb, #dda400 62%, var(--SmartThemeBodyColor, #444)); }
+.ep-slow { font-weight: 600; color: color-mix(in srgb, #ff8a3d 62%, var(--SmartThemeBodyColor, #444)); }
+.ep-dead { font-weight: 600; color: color-mix(in srgb, #e53935 62%, var(--SmartThemeBodyColor, #444)); }
+/* В плавающей панели подмешиваем цвет текста самой панели */
+#ep_float_panel .ep-fast { color: color-mix(in srgb, #35c261 62%, var(--ep-panel-text, #efe6ff)); }
+#ep_float_panel .ep-mid { color: color-mix(in srgb, #dda400 62%, var(--ep-panel-text, #efe6ff)); }
+#ep_float_panel .ep-slow { color: color-mix(in srgb, #ff8a3d 62%, var(--ep-panel-text, #efe6ff)); }
+#ep_float_panel .ep-dead { color: color-mix(in srgb, #e53935 62%, var(--ep-panel-text, #efe6ff)); }
+.ep-muted { opacity: 0.5; }
+#ep_float_panel .ep-muted { color: var(--ep-panel-muted, rgba(239, 230, 255, 0.45)); opacity: 1; }
+.ep-checking { opacity: 0.7; animation: ep-pulse-opacity 1s ease-in-out infinite; }
+@keyframes ep-pulse-opacity { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+/* ---------- Плавающая кнопка ---------- */
+#ep_float_btn {
+position: fixed; width: 52px; height: 52px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff;
+background: linear-gradient(140deg, #4d1a80 0%, #2e0055 55%, #20003b 100%);
+border: 2px solid rgba(255, 255, 255, 0.18);
+box-shadow: 0 4px 18px var(--ep-shadow, rgba(46, 0, 85, 0.75));
+cursor: grab; z-index: 30000; touch-action: none;
+user-select: none; -webkit-user-select: none;
+transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+#ep_float_btn svg { width: 74%; height: 74%; display: block; pointer-events: none; }
+#ep_float_btn:hover { transform: scale(1.07); box-shadow: 0 6px 26px var(--ep-shadow-strong, rgba(77, 26, 128, 0.9)); }
+#ep_float_btn:active { cursor: grabbing; transform: scale(0.96); }
+#ep_float_btn::after {
+content: ''; position: absolute; inset: -7px; border-radius: 50%; pointer-events: none;
+box-shadow: 0 0 16px 2px var(--ep-glow, rgba(160, 110, 224, 0.55));
+animation: ep-pulse-glow 3s ease-in-out infinite;
+}
+#ep_float_btn.ep-busy::after { animation-duration: 0.8s; }
+#ep_float_btn.ep-busy svg { animation: ep-rotate 1s linear infinite; }
+@keyframes ep-rotate { to { transform: rotate(360deg); } }
+@keyframes ep-pulse-glow { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.1); } }
+/* ---------- Плавающая панель ---------- */
+#ep_float_panel {
+position: fixed; z-index: 29999; display: none; flex-direction: column;
+width: min(360px, calc(100vw - 16px)); height: 400px; max-height: calc(100vh - 16px);
+color: var(--ep-panel-text, #efe6ff);
+background: var(--ep-panel-bg, linear-gradient(165deg, rgba(46, 0, 85, 0.98), rgba(32, 0, 59, 0.99)));
+border: 1px solid var(--ep-panel-border, rgba(160, 110, 224, 0.4));
+border-radius: 14px;
+box-shadow: var(--ep-panel-shadow, 0 12px 42px rgba(46, 0, 85, 0.75), 0 0 24px rgba(160, 110, 224, 0.18));
+overflow: hidden;
+}
+#ep_float_panel .ep-float-header {
+display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+font-weight: 700; letter-spacing: 0.3px;
+background: var(--ep-panel-header-bg, linear-gradient(135deg, rgba(77, 26, 128, 0.45), rgba(46, 0, 85, 0.3)));
+border-bottom: 1px solid var(--ep-panel-header-border, rgba(160, 110, 224, 0.3));
+cursor: grab; user-select: none;
+}
+#ep_float_panel .ep-float-header:active { cursor: grabbing; }
+#ep_float_panel .ep-float-close {
+cursor: pointer; opacity: 0.65; font-size: 14px; font-weight: 400; padding: 2px 7px;
+border-radius: 7px; transition: opacity 0.15s ease, background 0.15s ease;
+}
+#ep_float_panel .ep-float-close:hover { opacity: 1; background: var(--ep-panel-hover-bg, rgba(46, 0, 85, 0.5)); }
+#ep_float_panel .ep-float-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px 4px; }
+#ep_float_panel .ep-float-summary { flex: 1; min-width: 120px; font-size: 0.9em; color: var(--ep-panel-soft, #d9c2f7); word-break: break-word; }
+#ep_float_panel .ep-float-scroll { overflow-y: auto; padding: 2px 12px 10px; flex: 1; min-height: 0; }
+#ep_float_panel .ep-readonly td { padding: 6px 6px; font-size: 0.9em; vertical-align: middle; border-bottom: 1px solid var(--ep-panel-row-border, rgba(160, 110, 224, 0.14)); }
+#ep_float_panel .ep-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ep_float_panel .ep-readonly .ep-status { text-align: right; white-space: nowrap; }
+/* ---------- Ручка ресайза (правый нижний угол) ---------- */
+.ep-resize-handle {
+position: absolute; bottom: 0; right: 0; width: 18px; height: 18px;
+cursor: nwse-resize; z-index: 10;
+background:
+linear-gradient(135deg, transparent 50%, var(--ep-panel-accent, #a06ee0) 50%, var(--ep-panel-accent, #a06ee0) 60%, transparent 60%) no-repeat,
+linear-gradient(135deg, transparent 65%, var(--ep-panel-accent, #a06ee0) 65%, var(--ep-panel-accent, #a06ee0) 75%, transparent 75%) no-repeat,
+linear-gradient(135deg, transparent 80%, var(--ep-panel-accent, #a06ee0) 80%, var(--ep-panel-accent, #a06ee0) 90%, transparent 90%) no-repeat;
+opacity: 0.6; transition: opacity 0.2s;
+}
+.ep-resize-handle:hover { opacity: 1; }
+/* ---------- Футер панели ---------- */
+#ep_float_panel .ep-float-footer { flex: none; border-top: 1px solid var(--ep-panel-header-border, rgba(160, 110, 224, 0.3)); margin-top: 4px; }
+.ep-size-row { display: flex; align-items: center; gap: 4px; padding: 8px 12px 2px; font-size: 0.78em; color: var(--ep-panel-soft, #d9c2f7); }
+.ep-size-label { opacity: 0.85; cursor: default; }
+.ep-stepper {
+width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+cursor: pointer; background: color-mix(in srgb, var(--ep-panel-text, #fff) 14%, transparent);
+color: var(--ep-panel-text, #fff); font-size: 14px; font-weight: 700; line-height: 1;
+user-select: none; transition: background 0.15s ease, transform 0.1s ease;
+}
+.ep-stepper:hover { background: color-mix(in srgb, var(--ep-panel-text, #fff) 26%, transparent); }
+.ep-stepper:active { transform: scale(0.92); }
+.ep-size-val { min-width: 34px; text-align: center; color: var(--ep-panel-text, #fff); font-weight: 600; }
+.ep-theme-row { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 10px; }
+/* ============================================================
+   СВОТЧИ ТЕМ. Дублируем всё с !important: часть свойств всё
+   равно приходит inline из renderThemeRows(), а это — страховка.
+============================================================ */
+.ep-swatch {
+width: 30px !important; height: 30px !important;
+min-width: 30px !important; min-height: 30px !important;
+max-width: 30px !important; max-height: 30px !important;
+border-radius: 50% !important;
+display: flex !important; align-items: center !important; justify-content: center !important;
+padding: 2px !important; box-sizing: border-box !important;
+overflow: hidden !important; flex-shrink: 0 !important;
+cursor: pointer; border: 2px solid transparent;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.ep-swatch svg {
+width: 100% !important; height: 100% !important;
+max-width: 100% !important; max-height: 100% !important;
+display: block !important; pointer-events: none; flex-shrink: 0;
+}
+.ep-swatch:hover { transform: scale(1.18); }
+.ep-swatch-active {
+border-color: #fff !important;
+box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25), 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+/* активный свотч в плавающей панели — цветом текста панели */
+#ep_float_panel .ep-swatch-active {
+border-color: var(--ep-panel-text, #fff) !important;
+box-shadow: 0 0 0 2px color-mix(in srgb, var(--ep-panel-text, #fff) 25%, transparent), 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+/* ---------- Настройки в Extensions (светлый фон) ---------- */
+#ep_settings .ep-custom-block { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--ep-ui-border, rgba(46, 0, 85, 0.25)); }
+#ep_settings .ep-size-row { color: var(--ep-ui-deep, #2e0055); padding: 0 0 2px; }
+#ep_settings .ep-stepper { background: var(--ep-ui-hover, rgba(46, 0, 85, 0.12)); color: var(--ep-ui-deep, #2e0055); }
+#ep_settings .ep-stepper:hover { background: var(--ep-ui-hover-strong, rgba(46, 0, 85, 0.28)); }
+#ep_settings .ep-size-val { color: var(--ep-ui-deep, #2e0055); }
+#ep_settings .ep-theme-row { padding: 6px 0 0; }
+#ep_settings .ep-swatch { border: 2px solid var(--ep-ui-border, rgba(46, 0, 85, 0.15)); }
+#ep_settings .ep-swatch-active {
+border-color: var(--ep-ui-deep, #2e0055) !important;
+box-shadow: 0 0 0 2px var(--ep-ui-hover, rgba(46, 0, 85, 0.2)), 0 2px 10px rgba(0, 0, 0, 0.15) !important;
+}

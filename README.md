@@ -28,7 +28,7 @@
 ### Через менеджер расширений (рекомендуется)
 
 1. В SillyTavern открой иконку «Расширения» (волшебная палочка), вкладка **Manage extensions**
-2. Нажми **Install extension** и вставь адрес этого репозитория (адрес из строки браузера, вида `https://github.com/имя-пользователя/malleans-pinger`)
+2. Нажми **Install extension** и вставь адрес этого репозитория (https://github.com/Mallean1/mallean-s-pinger.git)
 3. Дождись окончания загрузки и перезагрузи SillyTavern
 
 ### Вручную
